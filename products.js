@@ -4,7 +4,7 @@
   To rename a product, change its "name".
   To add a product, copy one line and edit it.
   To move a product to another panel, change "panel" to "instant" (Make Memories, no setup),
-  "setup" (Make Memories, some setup) or "keep" (Keep Memories).
+  "setup" (Make Memories, some setup), "keep" (Keep Memories) or "understand" (Understanding Each Other).
 
   status: "live", "construction" (under construction), or "soon" (coming soon)
   link:   the page or repo to open, or "" for no link yet
@@ -31,6 +31,9 @@ const PRODUCTS = [
     cta: "Download", note: "In alpha testing: the app is still being tested, so expect some rough edges." },
   { panel: "keep", name: "Photo Stories Mobile",  status: "soon", description: "Capture photos and the stories behind them on your phone.", link: "" },
   { panel: "keep", name: "Biographies",      status: "soon",         description: "Life stories drawn from interviews, from first questions to finished keepsake.", link: "" },
+
+  // Understanding Each Other: short activities about how someone else may experience the world
+  { panel: "understand", name: "In Their Shoes", status: "soon", description: "A few minutes a week to see the world the way someone else might, starting with ADHD and dyslexia. No score, no accounts.", link: "" },
 ];
 
 const STATUS_LABELS = {
@@ -41,7 +44,7 @@ const STATUS_LABELS = {
 
 // Build the cards. You should not need to change anything below this line.
 function renderProducts() {
-  for (const panel of ["instant", "setup", "keep"]) {
+  for (const panel of ["instant", "setup", "keep", "understand"]) {
     const list = document.getElementById(panel + "-list");
     if (!list) continue;
     list.textContent = "";

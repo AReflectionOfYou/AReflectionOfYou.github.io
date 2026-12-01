@@ -16,6 +16,10 @@
   --make-ink: #2A6B68;
   --make-wash: #E6F3F1;
 
+  --understand-accent: #7B5A9E; /* plum */
+  --understand-ink: #5A3B7A;
+  --understand-wash: #F1EAF6;
+
   --muted-card: #F7F3EC;  /* background for cards not yet live */
   --focus: #1F2A44;
 
@@ -124,7 +128,7 @@ a { color: var(--make-ink); text-underline-offset: 0.18em; }
   font-size: clamp(1.15rem, 3vw, 1.4rem);
 }
 
-/* ---------- Three panels ---------- */
+/* ---------- Panels ---------- */
 
 .columns {
   display: grid;
@@ -170,6 +174,7 @@ a { color: var(--make-ink); text-underline-offset: 0.18em; }
 
 .keep { background: var(--keep-wash); border-top: 5px solid var(--keep-accent); }
 .make { background: var(--make-wash); border-top: 5px solid var(--make-accent); }
+.understand { background: var(--understand-wash); border-top: 5px solid var(--understand-accent); }
 
 .cards {
   display: grid;
@@ -178,6 +183,10 @@ a { color: var(--make-ink); text-underline-offset: 0.18em; }
   padding: 0;
   list-style: none;
 }
+
+/* Understanding Each Other: a full-width row below the memory panels, its cards side by side */
+.columns .understand { grid-column: 1 / -1; }
+.understand .cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
 
 /* ---------- Cards ---------- */
 
@@ -244,6 +253,7 @@ a.card:hover {
 
 .keep .card-cta { color: var(--keep-ink); }
 .make .card-cta { color: var(--make-ink); }
+.understand .card-cta { color: var(--understand-ink); }
 
 /* Live products get a filled button */
 .card:not(.card-muted) .card-cta {
@@ -273,6 +283,7 @@ a.card:hover {
 }
 .keep .badge { color: var(--keep-ink); }
 .make .badge { color: var(--make-ink); }
+.understand .badge { color: var(--understand-ink); }
 
 /* ---------- About ---------- */
 
