@@ -128,8 +128,11 @@ async function addLabGraduates() {
       const lab = "Shaped in U Lab" + (names.length ? ", with thanks to " + names.join(", ") : "") + ".";
       const existing = PRODUCTS.find((p) => p.labId === a.id);
       if (existing) existing.lab = lab;
-      else if (a.panel) PRODUCTS.push({ panel: a.panel, name: a.name, status: "live", description: a.description || "", link: a.url, icon: a.icon, cta: a.cta, lab, labId: a.id });
-      else continue;
+      else if (["instant", "setup", "keep", "understand"].includes(a.panel)) PRODUCTS.push({ panel: a.panel, name: a.name, status: "live", description: a.description || "", link: a.url, icon: a.icon, cta: a.cta, lab, labId: a.id });
+      else {
+        if (a.panel) console.warn(`U Lab app ${a.id}: unknown panel "${a.panel}"`);
+        continue;
+      }
       changed = true;
     }
     if (changed) renderProducts();
