@@ -301,6 +301,7 @@ a.card:hover {
   color: var(--ink-soft);
 }
 .lab-link a { color: var(--make-ink); font-weight: 600; }
+.lab-link .lab-icon { width: 1.3em; height: 1.3em; vertical-align: -0.3em; margin-right: 0.3em; }
 
 /* ---------- About ---------- */
 
