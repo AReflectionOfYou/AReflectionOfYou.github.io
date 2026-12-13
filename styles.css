@@ -285,6 +285,23 @@ a.card:hover {
 .make .badge { color: var(--make-ink); }
 .understand .badge { color: var(--understand-ink); }
 
+/* "Shaped in U Lab" line on cards for apps that graduated from U Lab */
+.card-lab {
+  margin: 0.6rem 0 0;
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* Quiet link to U Lab, below the panels */
+.lab-link {
+  max-width: 40rem;
+  margin: 2.5rem auto 0;
+  text-align: center;
+  color: var(--ink-soft);
+}
+.lab-link a { color: var(--make-ink); font-weight: 600; }
+
 /* ---------- About ---------- */
 
 .about {
