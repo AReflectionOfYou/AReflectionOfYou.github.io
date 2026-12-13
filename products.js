@@ -11,6 +11,9 @@
   icon:   optional picture shown on the card, from the icons folder
   cta:    optional button text, instead of "Play now" / "Take a look"
   note:   optional heads-up shown on the card, for anything unusual about getting started
+  labId:  optional U Lab app id. When that app is "graduated" in U Lab's apps.json, the card shows
+          "Shaped in U Lab" and its contributors. A graduated lab app with a "panel" in apps.json
+          and no card here gets a card added automatically.
 */
 const PRODUCTS = [
   // Make Memories, instant play: games that need no setup
@@ -88,6 +91,13 @@ function renderProducts() {
         card.append(note);
       }
 
+      if (p.lab) {
+        const lab = document.createElement("p");
+        lab.className = "card-lab";
+        lab.textContent = p.lab;
+        card.append(lab);
+      }
+
       if (p.link) {
         const cta = document.createElement("span");
         cta.className = "card-cta";
@@ -103,3 +113,32 @@ function renderProducts() {
 }
 
 renderProducts();
+
+// Apps that graduated from U Lab (https://areflectionofyou.github.io/ULab/). U Lab's apps.json is the
+// source: graduating an app there is enough, with no change here.
+async function addLabGraduates() {
+  try {
+    const res = await fetch("/ULab/apps.json", { cache: "no-cache" });
+    if (!res.ok) return;
+    const apps = (await res.json()).apps || [];
+    let changed = false;
+    for (const a of apps) {
+      if (a.status !== "graduated") continue;
+      const names = (a.contributors || []).map((c) => (typeof c === "string" ? c : c && c.name)).filter(Boolean);
+      const lab = "Shaped in U Lab" + (names.length ? ", with thanks to " + names.join(", ") : "") + ".";
+      const existing = PRODUCTS.find((p) => p.labId === a.id);
+      if (existing) existing.lab = lab;
+      else if (["instant", "setup", "keep", "understand"].includes(a.panel)) PRODUCTS.push({ panel: a.panel, name: a.name, status: "live", description: a.description || "", link: a.url, icon: a.icon, cta: a.cta, lab, labId: a.id });
+      else {
+        if (a.panel) console.warn(`U Lab app ${a.id}: unknown panel "${a.panel}"`);
+        continue;
+      }
+      changed = true;
+    }
+    if (changed) renderProducts();
+  } catch (e) {
+    // U Lab unreachable (or opened from a local file): the page works without it.
+  }
+}
+
+addLabGraduates();

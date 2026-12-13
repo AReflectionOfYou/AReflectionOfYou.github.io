@@ -10,6 +10,14 @@ Plain HTML, CSS and a little JavaScript: no build step, frameworks or CDNs. Visi
 - `styles.css`: colors and fonts are listed at the top as CSS variables.
 - `index.html`: tagline, panel headings, labels and intros, about blurb, footer links and the logo slot. Look for the comments.
 
+### U Lab
+
+- Below the panels there is a quiet link to [U Lab](https://areflectionofyou.github.io/ULab/), where new apps are tried early. U Lab is its own repo, `AReflectionOfYou/ULab`.
+- When an app graduates there (`"status": "graduated"` in U Lab's `apps.json`), this page picks it up automatically:
+  - If a card here has `labId` set to the app's id, that card gains a "Shaped in U Lab, with thanks to …" line, listing the contributors who opted in.
+  - If no card has that `labId` and the lab entry has a `panel`, a card for the app is added to that panel.
+- If U Lab can't be reached, the page still works without it.
+
 Contact goes through [GitHub issues](https://github.com/AReflectionOfYou/AReflectionOfYou.github.io/issues) on this repo; the footer's contact link points there.
 
 To add the logo, put the image file in this folder and replace the `<span class="logo-mark">` in `index.html` with `<img src="logo.png" alt="A Reflection of You logo">`.
