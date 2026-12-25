@@ -20,6 +20,10 @@
   --understand-ink: #5A3B7A;
   --understand-wash: #F1EAF6;
 
+  --lores-accent: #B5533C; /* brick */
+  --lores-ink: #8A3A27;
+  --lores-wash: #F8E7E1;
+
   --muted-card: #F7F3EC;  /* background for cards not yet live */
   --focus: #1F2A44;
 
@@ -175,6 +179,7 @@ a { color: var(--make-ink); text-underline-offset: 0.18em; }
 .keep { background: var(--keep-wash); border-top: 5px solid var(--keep-accent); }
 .make { background: var(--make-wash); border-top: 5px solid var(--make-accent); }
 .understand { background: var(--understand-wash); border-top: 5px solid var(--understand-accent); }
+.lores { background: var(--lores-wash); border-top: 5px solid var(--lores-accent); }
 
 .cards {
   display: grid;
@@ -187,6 +192,10 @@ a { color: var(--make-ink); text-underline-offset: 0.18em; }
 /* Understanding Each Other: a full-width row below the memory panels, its cards side by side */
 .columns .understand { grid-column: 1 / -1; }
 .understand .cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+
+/* Lores: a full-width row like Understanding Each Other, with one card that opens the Lores page */
+.columns .lores { grid-column: 1 / -1; }
+.lores .cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
 
 /* ---------- Cards ---------- */
 
@@ -254,6 +263,7 @@ a.card:hover {
 .keep .card-cta { color: var(--keep-ink); }
 .make .card-cta { color: var(--make-ink); }
 .understand .card-cta { color: var(--understand-ink); }
+.lores .card-cta { color: var(--lores-ink); }
 
 /* Live products get a filled button */
 .card:not(.card-muted) .card-cta {
@@ -284,6 +294,12 @@ a.card:hover {
 .keep .badge { color: var(--keep-ink); }
 .make .badge { color: var(--make-ink); }
 .understand .badge { color: var(--understand-ink); }
+.lores .badge { color: var(--lores-ink); }
+
+/* Link back to the home page, at the top of pages such as the Lores page */
+.back-link { margin: 0 0 1rem; text-align: left; font-weight: 600; }
+.back-link a { display: inline-block; padding: 0.75rem 0; } /* a phone-sized tap target */
+.lores-page main { padding-bottom: 3rem; }
 
 /* "Shaped in U Lab" line on cards for apps that graduated from U Lab */
 .card-lab {
