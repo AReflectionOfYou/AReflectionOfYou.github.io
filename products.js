@@ -138,7 +138,8 @@ async function addLabGraduates() {
       if (existing) existing.lab = lab;
       else if (PANELS.includes(a.panel) && a.panel !== "lores") PRODUCTS.push({ panel: a.panel, name: a.name, status: "live", description: a.description || "", link: a.url, icon: a.icon, cta: a.cta, lab, labId: a.id });
       else {
-        if (a.panel) console.warn(`U Lab app ${a.id}: unknown panel "${a.panel}"`);
+        // Lore games are listed on the Lores page (lores/games.js), never as home page cards.
+        if (a.panel) console.warn(`U Lab app ${a.id}: panel "${a.panel}" can't take a card here`);
         continue;
       }
       changed = true;

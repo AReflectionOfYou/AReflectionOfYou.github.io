@@ -298,6 +298,7 @@ a.card:hover {
 
 /* Link back to the home page, at the top of pages such as the Lores page */
 .back-link { margin: 0 0 1rem; text-align: left; font-weight: 600; }
+.back-link a { display: inline-block; padding: 0.75rem 0; } /* a phone-sized tap target */
 .lores-page main { padding-bottom: 3rem; }
 
 /* "Shaped in U Lab" line on cards for apps that graduated from U Lab */
