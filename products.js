@@ -6,6 +6,9 @@
   To move a product to another panel, change "panel" to "instant" (Make Memories, no setup),
   "setup" (Make Memories, some setup), "keep" (Keep Memories) or "understand" (Understanding Each Other).
 
+  The Lores panel ("lores") has one card, which opens the Lores page (lores/). Lore games are
+  not listed here: to add one, add an entry to lores/games.js and put its icon in icons/.
+
   status: "live", "construction" (under construction), or "soon" (coming soon)
   link:   the page or repo to open, or "" for no link yet
   icon:   optional picture shown on the card, from the icons folder
@@ -37,7 +40,12 @@ const PRODUCTS = [
 
   // Understanding Each Other: short activities about how someone else may experience the world
   { panel: "understand", name: "In Their Shoes", status: "soon", description: "A few minutes a week to see the world the way someone else might, starting with ADHD and dyslexia. No score, no accounts.", link: "" },
+
+  // Lores: one card for the page that lists every Lore game (the games themselves are in lores/games.js)
+  { panel: "lores", name: "The Lore games", status: "live", description: "15 questions on one topic, from easy to really hard, with a score to share. Play alone or read them aloud to a group.", link: "lores/", cta: "See the games" },
 ];
+
+const PANELS = ["instant", "setup", "keep", "understand", "lores"];
 
 const STATUS_LABELS = {
   live: "",
@@ -47,7 +55,7 @@ const STATUS_LABELS = {
 
 // Build the cards. You should not need to change anything below this line.
 function renderProducts() {
-  for (const panel of ["instant", "setup", "keep", "understand"]) {
+  for (const panel of PANELS) {
     const list = document.getElementById(panel + "-list");
     if (!list) continue;
     list.textContent = "";
@@ -128,7 +136,7 @@ async function addLabGraduates() {
       const lab = "Shaped in U Lab" + (names.length ? ", with thanks to " + names.join(", ") : "") + ".";
       const existing = PRODUCTS.find((p) => p.labId === a.id);
       if (existing) existing.lab = lab;
-      else if (["instant", "setup", "keep", "understand"].includes(a.panel)) PRODUCTS.push({ panel: a.panel, name: a.name, status: "live", description: a.description || "", link: a.url, icon: a.icon, cta: a.cta, lab, labId: a.id });
+      else if (PANELS.includes(a.panel) && a.panel !== "lores") PRODUCTS.push({ panel: a.panel, name: a.name, status: "live", description: a.description || "", link: a.url, icon: a.icon, cta: a.cta, lab, labId: a.id });
       else {
         if (a.panel) console.warn(`U Lab app ${a.id}: unknown panel "${a.panel}"`);
         continue;

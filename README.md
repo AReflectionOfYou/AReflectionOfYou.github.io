@@ -6,9 +6,15 @@ Plain HTML, CSS and a little JavaScript: no build step, frameworks or CDNs. Visi
 
 ## What to edit
 
-- `products.js`: the product cards. Each product is one entry with its panel (`instant` for Make Memories with no setup, `setup` for Make Memories with some setup, or `keep` for Keep Memories), name, status, description and link. Rename, add or move a product by editing that entry.
+- `products.js`: the product cards. Each product is one entry with its panel (`instant` for Make Memories with no setup, `setup` for Make Memories with some setup, `keep` for Keep Memories, `understand` for Understanding Each Other, or `lores` for the Lores panel), name, status, description and link. Rename, add or move a product by editing that entry.
 - `styles.css`: colors and fonts are listed at the top as CSS variables.
 - `index.html`: tagline, panel headings, labels and intros, about blurb, footer links and the logo slot. Look for the comments.
+
+### Lores
+
+- The Lores panel on the home page has a single card, which opens the Lores page, `lores/index.html`, at <https://areflectionofyou.github.io/lores/>. Lore games are never listed one by one on the home page, so the panel stays the same size however many there are.
+- The Lores page builds its list from `lores/games.js`. To add a Lore game, add one entry there (name, caption, link, icon) and put the game's icon in `icons/`. After editing `games.js`, bump its `?v=` number in `lores/index.html`.
+- The games themselves are built on [LoresCore](https://github.com/AReflectionOfYou/LoresCore); its README explains how to make a new one.
 
 ### U Lab
 
