@@ -131,6 +131,7 @@ async function addLabGraduates() {
     const res = await fetch("/ULab/apps.json", { cache: "no-cache" });
     if (!res.ok) return;
     const apps = (await res.json()).apps || [];
+    showInLab(apps.filter((a) => a.status === "in-lab" && a.name));
     let changed = false;
     for (const a of apps) {
       if (a.status !== "graduated") continue;
@@ -150,6 +151,24 @@ async function addLabGraduates() {
   } catch (e) {
     // U Lab unreachable (or opened from a local file): the page works without it.
   }
+}
+
+// Name the apps in U Lab right now on the U Lab line below the panels: "In the lab now: Ensemble of You."
+function showInLab(apps) {
+  const line = document.querySelector(".lab-link");
+  if (!line || !apps.length) return;
+  const span = document.createElement("span");
+  span.className = "lab-now";
+  span.append("In the lab now: ");
+  apps.forEach((a, i) => {
+    if (i) span.append(i === apps.length - 1 ? " and " : ", ");
+    const link = document.createElement("a");
+    link.href = a.url || "ULab/";
+    link.textContent = a.name;
+    span.append(link);
+  });
+  span.append(".");
+  line.append(" ", span);
 }
 
 addLabGraduates();

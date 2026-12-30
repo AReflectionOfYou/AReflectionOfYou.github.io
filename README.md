@@ -19,6 +19,7 @@ Plain HTML, CSS and a little JavaScript: no build step, frameworks or CDNs. Visi
 ### U Lab
 
 - Below the panels there is a quiet link to [U Lab](https://areflectionofyou.github.io/ULab/), where new apps are tried early. U Lab is its own repo, `AReflectionOfYou/ULab`.
+- That line also names the apps in the lab right now (`"status": "in-lab"` in U Lab's `apps.json`), each linked to the app, so adding an app to U Lab is enough.
 - When an app graduates there (`"status": "graduated"` in U Lab's `apps.json`), this page picks it up automatically:
   - If a card here has `labId` set to the app's id, that card gains a "Shaped in U Lab, with thanks to …" line, listing the contributors who opted in.
   - If no card has that `labId` and the lab entry has a `panel`, a card for the app is added to that panel.
