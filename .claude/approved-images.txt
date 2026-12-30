@@ -1,3 +1,5 @@
 # Images Mike has approved under the standing image policy, one path or glob per line.
 # icons/purple-lore.svg: PurpleLore's icon, a white open book on purple. Approved by Mike on 2026-12-24.
 icons/purple-lore.svg
+# icons/hidden-gifts.svg: Hidden Gift Sheets icon, a red gift box with a green ribbon and gold bow, drawn by Claude 2026-12-29.
+icons/hidden-gifts.svg
